@@ -1,18 +1,17 @@
-// frontend/src/api/axios.js
 import axios from 'axios';
 
-const instance = axios.create({
-    baseURL: 'http://localhost:5000/api',
+const API = axios.create({
+  baseURL: 'https://jam-backend-ic9n.onrender.com/api', // ✅ UPDATED URL
 });
 
 // This interceptor runs before EVERY request.
 // It reads the token from localStorage and adds it to the Authorization header.
-instance.interceptors.request.use((config) => {
+API.interceptors.request.use((config) => {
     const token = localStorage.getItem('token');
     if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+      config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
 });
 
-export default instance;
+export default API;
